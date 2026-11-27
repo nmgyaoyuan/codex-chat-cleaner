@@ -18,7 +18,7 @@ Manage and permanently delete only Codex chats associated with the current VS Co
 
 Codex Chat Cleaner monitors the activation state of the official Codex extension (`openai.chatgpt`). Once Codex is activated, the History view becomes available automatically; no separate launch is required. If Codex is not installed or has not been activated, the view stays hidden. The extension does not activate Codex itself, open its own view automatically, or take focus away from your current panel.
 
-Open History when you need it. While the view is visible, it automatically checks for changes to chats associated with the current project approximately every three seconds, plus server response time. Closing the Codex panel is not the same as deactivating the Codex extension; History remains available while the extension is still active.
+Open History when you need it. While Codex is active, it automatically checks for changes to chats associated with the current project approximately every three seconds, plus server response time. Closing the Codex panel is not the same as deactivating the Codex extension; History remains available while the extension is still active.
 
 ## Screenshots
 
@@ -48,6 +48,8 @@ The implementation was developed on Windows. macOS, Linux and remote workspaces 
 
 1. Open your project and activate the official Codex extension.
 2. Open **History** in the secondary sidebar, or run **History** from the Command Palette. The extension does not automatically switch the active view.
+Use the refresh icon to immediately recheck history and busy status; automatic polling continues in the background.
+
 3. Use the filter icon to choose All, Archived or Unarchived.
 4. Select records using the checkboxes on the right, or use the select-all icon.
 5. Click the delete icon and review the record count and irreversible-deletion warning. Confirm to delete, or cancel / close the confirmation tab to leave records unchanged.
@@ -58,9 +60,24 @@ Long titles are truncated with an ellipsis; hover to see the full title. Move th
 
 The current project is the folder containing the active editor, falling back to the first workspace folder. The server matches the session working directory exactly; sessions created in subdirectories or under different path spellings may not be included. Filters cover the server's interactive chat sources, not every possible internal agent session.
 
-Deletion updates this extension's list. **The official Codex extension may continue showing cached records until it is restarted.** The interface advises restarting the system; restarting the entire operating system has not been established as a technical requirement. This extension does not reload other Webviews or restart VS Code automatically.
+Deletion updates this extension's list. **The official Codex extension may continue showing cached records until it is restarted.** Codex may synchronize automatically after a delay. The interface notes that a system restart may be needed if it does not; restarting the operating system is not a confirmed universal requirement. This extension does not reload other Webviews or restart VS Code automatically.
 
 A timeout can leave the deletion outcome unknown. Wait for the list to update and verify before retrying. Batch deletion is sequential and can partially succeed.
+
+## Busy chats and deletion failures
+
+When records are temporarily hidden, the extension displays **“N chats are still in use by Codex and temporarily hidden. They will appear automatically when released.”** Here, **N** is the number of hidden chats. In the Chinese UI, the equivalent message is “N 条聊天记录仍被 Codex 占用，暂时隐藏；释放后自动显示。” This includes newly created chats that Codex still holds open. It does not mean those records were deleted or that refresh failed. Automatic polling and the refresh icon recheck their status; released records return to the list automatically.
+
+A chat may still have an active writer even when it is not generating a reply. It is not necessarily the latest chat. Closing its tab does not guarantee Codex has unloaded the session.
+
+The extension combines runtime status returned by Codex with Windows writer-lock detection. Chats reported as active or writer-locked are hidden. While Codex is active, checks repeat approximately every three seconds plus query time; chats reappear once no longer reported busy. A status message shows how many chats are temporarily hidden, including newly created chats still held by Codex.
+
+Windows lock detection briefly probes operating-system locks on existing files under CODEX_HOME/thread-writer-locks. It does not modify chat history. Lock-file existence alone does not imply occupancy. This depends on Codex internal storage and is not a stable public API. Other platforms use runtime status and deletion-time rejection only. A separate app-server cannot observe every runtime state of the official extension.
+
+A selected chat can become busy before deletion. The deletion API is the final authority. Each selected chat is attempted; individual failures do not stop the batch. After all attempts, a dialog lists failed titles and groups identical reasons with their affected-record counts only if any deletion failed. No result dialog is shown when all selected chats are deleted successfully. Failed records remain visible, including active-writer failures, for inspection and manual retry. They intentionally bypass busy-record hiding for that view session. The result remains in the view until another deletion or project change.
+
+Finish or stop busy conversations and let Codex release them; restart the relevant Codex/VS Code instance if needed. Do not remove lock files manually. No forced deletion or automatic deletion retry is performed. A timeout can leave the outcome unknown.
+
 
 ## Settings
 

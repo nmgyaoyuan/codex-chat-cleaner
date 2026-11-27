@@ -1,0 +1,50 @@
+﻿const vscode = require('vscode');
+const {t}=require('./i18n');
+module.exports=class HistoryTree {
+  constructor(Client,executable){
+    this.Client=Client;this.executable=executable;this.items=[];this.selected=new Set();this.filter='all';this.busy=false;this.disposed=false;
+    this.emitter=new vscode.EventEmitter();this.onDidChangeTreeData=this.emitter.event;
+    this.view={visible:false,description:'',message:''};
+    this.disposables=[this.emitter,vscode.workspace.onDidChangeWorkspaceFolders(()=>this.refresh()),vscode.window.onDidChangeActiveTextEditor(()=>{if(this.project()?.uri.toString()!==this.folder?.uri.toString())this.refresh();})];
+    this.timer=setInterval(()=>{if(this.view.visible&&!this.busy)this.refresh();},3000);
+  }
+  project(){return vscode.workspace.getWorkspaceFolder(vscode.window.activeTextEditor?.document.uri||vscode.Uri.parse('untitled:'))||vscode.workspace.workspaceFolders?.[0];}
+  active(){return !!vscode.extensions.getExtension('openai.chatgpt')?.isActive;}
+  visibleItems(){return this.items.filter(x=>this.filter==='all'||x.archived===(this.filter==='archived'));}
+  getChildren(){return [...this.visibleItems(),{syncHint:true}];}
+  getTreeItem(item){if(item.syncHint){const row=new vscode.TreeItem(t('syncHint'));row.id='codexHistory.syncHint';row.tooltip=t('syncHint');row.iconPath=new vscode.ThemeIcon('info');return row;}const row=new vscode.TreeItem(item.title);row.id=item.id;row.checkboxState=this.selected.has(item.id)?vscode.TreeItemCheckboxState.Checked:vscode.TreeItemCheckboxState.Unchecked;row.description=t(item.archived?'archived':'unarchived');row.tooltip=item.title+'\n'+row.description+' · '+new Date(item.updatedAt*1000).toLocaleString();return row;}
+  update(){this.view.description=t(this.filter==='all'?'all':this.filter==='archived'?'archive':'unarchived')+' · '+t('selected')+this.selected.size+'/'+this.visibleItems().length;this.emitter.fire();}
+  async connect(folder){if(this.clientFolder!==folder.uri.fsPath){this.client?.dispose();this.client=undefined;}if(!this.client){this.client=new this.Client(this.executable(),folder.uri.fsPath);this.clientFolder=folder.uri.fsPath;try{await this.client.initialize();}catch(e){this.client.dispose();this.client=undefined;throw e;}}return this.client;}
+  async load(){
+    const folder=this.project();if(!folder){this.folder=undefined;this.items=[];this.selected.clear();this.view.message=t('openProject');return;}
+    if(folder.uri.scheme!=='file')throw new Error(t('host'));
+    if(this.folder?.uri.toString()!==folder.uri.toString()){this.items=[];this.selected.clear();}this.folder=folder;
+    const client=await this.connect(folder),result=new Map();
+    try{for(const archived of [false,true]){let cursor;const seen=new Set();do{const page=await client.request('thread/list',{cwd:folder.uri.fsPath,archived,cursor,limit:100,modelProviders:[],sortKey:'updated_at'});for(const x of page.data)result.set(x.id,{id:x.id,title:(x.name||x.preview||t('untitled')).replace(/[\r\n]+/g,' '),updatedAt:x.updatedAt,archived});cursor=page.nextCursor;if(cursor&&seen.has(cursor))throw new Error(t('duplicate'));seen.add(cursor);}while(cursor);}}
+    catch(e){client.dispose();this.client=undefined;throw e;}
+    if(this.project()?.uri.toString()!==folder.uri.toString()){this.pending=true;this.items=[];this.selected.clear();return;}
+    this.items=[...result.values()].sort((a,b)=>b.updatedAt-a.updatedAt);this.selected=new Set([...this.selected].filter(id=>result.has(id)));this.view.message=[this.items.length?'':t('empty'),this.restartNotice].filter(Boolean).join('\n');
+  }
+  async refresh(){if(this.disposed||!this.active())return;if(this.busy){this.pending=true;return;}this.busy=true;try{await this.load();}catch(e){this.view.message=t('failed')+e.message;}finally{this.busy=false;this.update();if(this.pending){this.pending=false;this.refresh();}}}
+  async chooseFilter(){if(this.busy)return;const choice=await vscode.window.showQuickPick([{label:t('all'),value:'all'},{label:t('archive'),value:'archived'},{label:t('unarchived'),value:'active'}],{title:t('status'),placeHolder:t('status')});if(choice&&!this.busy){this.filter=choice.value;this.selected.clear();this.update();}}
+  selectAll(){if(this.busy)return;const visible=this.visibleItems();const all=visible.length&&visible.every(x=>this.selected.has(x.id));this.selected=all?new Set():new Set(visible.map(x=>x.id));this.update();}
+  async deleteSelected(){
+    if(this.busy||!this.active())return;
+    if(this.project()?.uri.toString()!==this.folder?.uri.toString()){await this.refresh();return;}
+    const selected=this.visibleItems().filter(x=>this.selected.has(x.id));if(!selected.length)return;
+    this.busy=true;await vscode.commands.executeCommand('setContext','codexHistory.deleting',true);
+    try{
+      const accepted=await require('./confirmDeletion')(selected.length);
+      if(!accepted)return;
+      if(this.disposed||this.project()?.uri.toString()!==this.folder?.uri.toString())throw new Error(t('changedCancel'));
+      let deleted=0;const errors=[];
+      const client=await this.connect(this.folder);
+      await vscode.window.withProgress({location:vscode.ProgressLocation.Notification,title:t('deleting'),cancellable:false},async progress=>{for(const item of selected){if(this.disposed)break;progress.report({message:t('progress',deleted+errors.length+1,selected.length),increment:100/selected.length});try{await client.request('thread/delete',{threadId:item.id});deleted++;this.items=this.items.filter(x=>x.id!==item.id);this.selected.delete(item.id);}catch(e){errors.push(item.title+': '+e.message);}this.update();}});
+      if(deleted)this.restartNotice=t('restart');
+      this.view.message=[t('result',deleted,errors.length),this.restartNotice,...errors].filter(Boolean).join('\n');
+      await this.load();
+      if(errors.length)this.view.message=[this.view.message,...errors].join('\n');
+    }catch(e){this.view.message=t('failed')+e.message;}finally{this.busy=false;await vscode.commands.executeCommand('setContext','codexHistory.deleting',false);this.update();this.refresh();}
+  }
+  dispose(){this.disposed=true;clearInterval(this.timer);this.client?.dispose();for(const d of this.disposables)d.dispose();}
+};

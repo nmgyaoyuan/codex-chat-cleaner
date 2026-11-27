@@ -1,0 +1,12 @@
+﻿**
+!extension.js
+!historyTree.js
+!historyPanel.js
+!confirmDeletion.js
+!i18n.js
+!package.json
+!package.nls*.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!media/**

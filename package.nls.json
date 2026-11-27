@@ -1,0 +1,7 @@
+{
+  "history": "History",
+  "executable": "Absolute path to Codex. Leave blank to use the official extension, then PATH.",
+  "status": "Filter history",
+  "selectAll": "Select all / Clear selection",
+  "deleteSelected": "Delete selected"
+}

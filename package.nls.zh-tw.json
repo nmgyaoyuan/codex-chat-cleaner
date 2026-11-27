@@ -1,0 +1,7 @@
+{
+  "history": "历史记录",
+  "executable": "Codex 可执行文件绝对路径；留空优先使用官方扩展，再尝试 PATH。",
+  "status": "筛选历史记录",
+  "selectAll": "全选 / 取消全选",
+  "deleteSelected": "删除所选"
+}

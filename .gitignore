@@ -1,0 +1,10 @@
+﻿.schema/
+*.vsix
+node_modules/
+.release-test/
+*.log
+.env
+.env.*
+.codex/
+.agents/
+.sandbox/

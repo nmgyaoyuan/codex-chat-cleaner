@@ -1,0 +1,46 @@
+﻿name: Publish Codex Chat Cleaner
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketplace-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check syntax and release metadata
+        run: |
+          npm run check
+          npm run release:check
+      - name: Test English and Chinese scenarios
+        run: |
+          node scripts/verify.cjs en
+          node scripts/verify.cjs zh-cn
+      - name: Package VSIX
+        run: npm run package
+      - name: Save VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-chat-cleaner-vsix
+          path: '*.vsix'
+          if-no-files-found: error
+      - name: Publish to Visual Studio Marketplace via OIDC
+        run: npx --no-install vsce publish --oidc --packagePath "Codex Chat Cleaner-0.1.0.vsix"

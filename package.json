@@ -91,7 +91,7 @@
     "archived",
     "session"
   ],
-  "icon": "media/codex-history-delete.png",
+  "icon": "media/marketplace-icon.png",
   "author": "yuan yao",
   "license": "MIT",
   "devDependencies": {

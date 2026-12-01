@@ -1,6 +1,6 @@
 # Codex Chat Cleaner
 
-Manage and permanently delete selected Codex chats, including archived and unarchived chats. Choose Current project (the default) or All to browse chats across projects.
+Manage and permanently delete selected Codex chats, including archived and unarchived chats. Choose Current project (the default) or All projects to browse chats across projects.
 
 **This is an independent extension, not an official OpenAI product. Deletion is irreversible.**
 
@@ -8,7 +8,8 @@ Manage and permanently delete selected Codex chats, including archived and unarc
 
 - A dockable History view in the secondary sidebar, without taking focus at startup.
 - Automatically available when the official Codex extension (`openai.chatgpt`) is activated.
-- A right-aligned scope dropdown: Current project (default) or All projects, with a width that adapts to the selected label.
+- Two toolbar dropdowns, placed after Delete: status (All, Archived, Unarchived), then scope (Current project by default, or All projects).
+- Both dropdowns adapt to the selected label and automatically use English or Chinese based on the VS Code display language.
 - All history is available even without an open project folder; internal subagent sessions such as Guardian review are excluded.
 - Archived, Unarchived and All status filters work within either scope.
 - Individual selection and select all within the current filter.
@@ -32,7 +33,7 @@ Real screenshots of the extension running in VS Code. The screenshots show the C
 
 ### History scope and filters
 
-![History view showing All scope with filtering, selection and delete controls](https://raw.githubusercontent.com/nmgyaoyuan/codex-chat-cleaner/main/media/screenshots/history-view.png)
+![History view showing All projects scope with filtering, selection and delete controls](https://raw.githubusercontent.com/nmgyaoyuan/codex-chat-cleaner/main/media/screenshots/history-view.png)
 
 ### Permanent deletion confirmation
 
@@ -48,11 +49,11 @@ The implementation was developed on Windows. macOS, Linux and remote workspaces 
 
 ## Usage
 
-1. Activate the official Codex extension. Open a project folder to use Current project scope, or select All to browse without a project.
+1. Activate the official Codex extension. Open a project folder to use Current project scope, or select All projects to browse without a project.
 2. Open **History** in the secondary sidebar, or run **History** from the Command Palette. The extension does not automatically switch the active view.
-Use the refresh icon to immediately recheck history and busy status; automatic polling continues in the background.
+   Use the refresh icon to immediately recheck history and busy status; automatic polling continues in the background.
 
-3. Use the dropdown at the right of the toolbar to choose Current project or All. Changing scope clears the selection. Use the filter icon to choose All, Archived or Unarchived within that scope.
+3. Use the dropdown at the right of the toolbar to choose Current project or All projects. Changing either dropdown clears the selection. Use the status dropdown immediately to its left to choose All, Archived or Unarchived within that scope.
 4. Select records using the checkboxes on the right, or use the select-all icon.
 5. Click the delete icon and review the record count and irreversible-deletion warning. Confirm to delete, or cancel / close the confirmation tab to leave records unchanged.
 
@@ -60,7 +61,7 @@ Long titles are truncated with an ellipsis; hover to see the full title. Move th
 
 ## Project scope and limitations
 
-All scope queries ordinary Codex chat sources across projects without a working-directory filter. It excludes internal subagent sessions, including Guardian review. Busy chats remain temporarily hidden in both scopes.
+All projects scope queries ordinary Codex chat sources across projects without a working-directory filter. It excludes internal subagent sessions, including Guardian review. Busy chats remain temporarily hidden in both scopes.
 
 The current project is the folder containing the active editor, falling back to the first workspace folder. The server matches the session working directory exactly; sessions created in subdirectories or under different path spellings may not be included. Filters cover the server's interactive chat sources, not every possible internal agent session.
 

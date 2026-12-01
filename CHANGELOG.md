@@ -2,9 +2,11 @@
 
 ## Unreleased
 
-- Add a localized, content-sized scope dropdown on the right of the toolbar.
+- Add localized, content-sized status and scope dropdowns after the Delete button.
+- Replace the status filter toolbar icon with an All / Archived / Unarchived dropdown.
+- Label cross-project scope All projects and adjust toolbar spacing.
 - Browse current-project or all ordinary Codex chat history, including archived chats.
-- Support All scope without an open project and exclude internal subagent review sessions.
+- Support All projects scope without an open project and exclude internal subagent review sessions.
 - Refresh the History screenshot and feature documentation.
 
 ## 0.1.0

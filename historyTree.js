@@ -29,7 +29,8 @@ module.exports=class HistoryTree {
   }
   async refresh(){if(this.disposed||!this.active())return;if(this.busy){this.pending=true;return;}this.busy=true;try{await this.load();}catch(e){this.view.message=t('failed')+e.message;}finally{this.busy=false;this.update();if(this.pending){this.pending=false;this.refresh();}}}
   async chooseScope(scope){if(this.busy||!['project','all'].includes(scope)||scope===this.scope)return;this.scope=scope;this.items=[];this.selected.clear();this.failedIds.clear();this.operationNotice='';await this.refresh();}
-  async chooseFilter(){if(this.busy)return;const choice=await vscode.window.showQuickPick([{label:t('all'),value:'all'},{label:t('archive'),value:'archived'},{label:t('unarchived'),value:'active'}],{title:t('status'),placeHolder:t('status')});if(choice&&!this.busy){this.filter=choice.value;this.selected.clear();this.update();}}
+  setFilter(filter){if(this.busy||!['all','archived','active'].includes(filter))return;this.filter=filter;this.selected.clear();this.update();}
+  async chooseFilter(){if(this.busy)return;const choice=await vscode.window.showQuickPick([{label:t('all'),value:'all'},{label:t('archive'),value:'archived'},{label:t('unarchived'),value:'active'}],{title:t('status'),placeHolder:t('status')});if(choice&&!this.busy){this.setFilter(choice.value);}}
   selectAll(){if(this.busy)return;const visible=this.visibleItems();const all=visible.length&&visible.every(x=>this.selected.has(x.id));this.selected=all?new Set():new Set(visible.map(x=>x.id));this.update();}
   async deleteSelected(){
     if(this.busy||!this.active())return;

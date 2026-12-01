@@ -1,6 +1,6 @@
 ﻿# Changelog
 
-## Unreleased
+## 0.1.1
 
 - Add localized, content-sized status and scope dropdowns after the Delete button.
 - Replace the status filter toolbar icon with an All / Archived / Unarchived dropdown.

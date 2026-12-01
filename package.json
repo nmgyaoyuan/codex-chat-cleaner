@@ -2,7 +2,7 @@
   "name": "codex-project-history-delete",
   "displayName": "Codex Chat Cleaner",
   "description": "Browse Codex history by project scope and archive status using toolbar dropdowns. Permanently delete selected chats; busy chats are hidden until released.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "yuanyao",
   "engines": {
     "vscode": "^1.147.0"
@@ -18,7 +18,7 @@
   "scripts": {
     "check": "node --check extension.js && node --check historyTree.js && node --check i18n.js && node --check confirmDeletion.js && node --check historyPanel.js && node --check writerLocks.js",
     "release:check": "node scripts/release-check.cjs",
-    "package": "vsce package --out \"Codex Chat Cleaner-0.1.0.vsix\""
+    "package": "vsce package --out \"Codex Chat Cleaner-0.1.1.vsix\""
   },
   "contributes": {
     "commands": [

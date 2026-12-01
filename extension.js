@@ -35,7 +35,7 @@ class Client {
     });
   }
   async initialize() {
-    await this.request('initialize', { clientInfo: { name: 'codex_project_history_delete', version: '0.1.0' }, capabilities: { experimentalApi: true } });
+    await this.request('initialize', { clientInfo: { name: 'codex_project_history_delete', version: '0.1.1' }, capabilities: { experimentalApi: true } });
     this.process.stdin.write(JSON.stringify({ method: 'initialized' }) + '\n');
   }
   dispose() { this.process.kill(); }

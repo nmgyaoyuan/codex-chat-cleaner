@@ -43,4 +43,4 @@ jobs:
           path: '*.vsix'
           if-no-files-found: error
       - name: Publish to Visual Studio Marketplace via OIDC
-        run: npx --no-install vsce publish --oidc --packagePath "Codex Chat Cleaner-0.1.0.vsix"
+        run: npx --no-install vsce publish --oidc --packagePath "Codex Chat Cleaner-0.1.1.vsix"

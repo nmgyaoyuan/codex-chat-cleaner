@@ -5,7 +5,7 @@
 - Publisher ID: yuanyao
 - Author: yuan yao
 - Display name: Codex Chat Cleaner
-- Version: 0.1.0
+- Version: 0.1.1
 - License: MIT
 - Marketplace description and documentation: English
 - Repository: https://github.com/nmgyaoyuan/codex-chat-cleaner

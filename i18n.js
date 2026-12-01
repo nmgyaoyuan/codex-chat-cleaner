@@ -1,6 +1,7 @@
 ﻿const vscode = require('vscode');
 const zh = vscode.env.language.toLowerCase().startsWith('zh');
 const messages = {
+  scope:['\u663e\u793a\u8303\u56f4','History scope'], currentProject:['\u5f53\u524d\u9879\u76ee','Current project'], allHistory:['\u5168\u90e8','All'], emptyAll:['\u6ca1\u6709 Codex \u804a\u5929\u5386\u53f2\u3002','No Codex chat history.'],
   refresh:['刷新记录和占用状态','Refresh history and busy status'],
   busyHidden:['{0} 条聊天记录仍被 Codex 占用，暂时隐藏；释放后自动显示。','{0} chats are still in use by Codex and temporarily hidden. They will appear automatically when released.'],
   failedTitles:['未删除的记录：','Records not deleted:'],

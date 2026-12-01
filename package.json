@@ -1,7 +1,7 @@
 {
   "name": "codex-project-history-delete",
   "displayName": "Codex Chat Cleaner",
-  "description": "Delete only current-project Codex chats, including archived chats. Busy chats are temporarily hidden with a count and automatically reappear when released.",
+  "description": "Browse current-project or all Codex chats and permanently delete selected records, including archived chats. Busy chats are temporarily hidden with a count and automatically reappear when released.",
   "version": "0.1.0",
   "publisher": "yuanyao",
   "engines": {

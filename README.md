@@ -1,6 +1,6 @@
 # Codex Chat Cleaner
 
-Manage and permanently delete only Codex chats associated with the current VS Code project, including archived and unarchived chats. This extension does not delete your entire Codex chat history or chats belonging to other projects.
+Manage and permanently delete selected Codex chats, including archived and unarchived chats. Choose Current project (the default) or All to browse chats across projects.
 
 **This is an independent extension, not an official OpenAI product. Deletion is irreversible.**
 
@@ -8,7 +8,9 @@ Manage and permanently delete only Codex chats associated with the current VS Co
 
 - A dockable History view in the secondary sidebar, without taking focus at startup.
 - Automatically available when the official Codex extension (`openai.chatgpt`) is activated.
-- Current-project history with Archived, Unarchived and All filters.
+- A right-aligned scope dropdown: Current project (default) or All projects, with a width that adapts to the selected label.
+- All history is available even without an open project folder; internal subagent sessions such as Guardian review are excluded.
+- Archived, Unarchived and All status filters work within either scope.
 - Individual selection and select all within the current filter.
 - A custom confirmation dialog before permanent deletion through Codex app-server `thread/delete`.
 - Automatic list updates while the view is visible (approximately every three seconds, plus response time).
@@ -18,7 +20,7 @@ Manage and permanently delete only Codex chats associated with the current VS Co
 
 Codex Chat Cleaner monitors the activation state of the official Codex extension (`openai.chatgpt`). Once Codex is activated, the History view becomes available automatically; no separate launch is required. If Codex is not installed or has not been activated, the view stays hidden. The extension does not activate Codex itself, open its own view automatically, or take focus away from your current panel.
 
-Open History when you need it. While Codex is active, it automatically checks for changes to chats associated with the current project approximately every three seconds, plus server response time. Closing the Codex panel is not the same as deactivating the Codex extension; History remains available while the extension is still active.
+Open History when you need it. While Codex is active, it automatically checks for changes to chats in the selected scope approximately every three seconds, plus server response time. Closing the Codex panel is not the same as deactivating the Codex extension; History remains available while the extension is still active.
 
 ## Screenshots
 
@@ -28,9 +30,9 @@ Real screenshots of the extension running in VS Code. The screenshots show the C
 
 ![Codex panel alongside the History tab](https://raw.githubusercontent.com/nmgyaoyuan/codex-chat-cleaner/main/media/screenshots/codex-panel.png)
 
-### Current-project history
+### History scope and filters
 
-![Current-project History view with filtering, selection and delete controls](https://raw.githubusercontent.com/nmgyaoyuan/codex-chat-cleaner/main/media/screenshots/history-view.png)
+![History view showing All scope with filtering, selection and delete controls](https://raw.githubusercontent.com/nmgyaoyuan/codex-chat-cleaner/main/media/screenshots/history-view.png)
 
 ### Permanent deletion confirmation
 
@@ -46,17 +48,19 @@ The implementation was developed on Windows. macOS, Linux and remote workspaces 
 
 ## Usage
 
-1. Open your project and activate the official Codex extension.
+1. Activate the official Codex extension. Open a project folder to use Current project scope, or select All to browse without a project.
 2. Open **History** in the secondary sidebar, or run **History** from the Command Palette. The extension does not automatically switch the active view.
 Use the refresh icon to immediately recheck history and busy status; automatic polling continues in the background.
 
-3. Use the filter icon to choose All, Archived or Unarchived.
+3. Use the dropdown at the right of the toolbar to choose Current project or All. Changing scope clears the selection. Use the filter icon to choose All, Archived or Unarchived within that scope.
 4. Select records using the checkboxes on the right, or use the select-all icon.
 5. Click the delete icon and review the record count and irreversible-deletion warning. Confirm to delete, or cancel / close the confirmation tab to leave records unchanged.
 
 Long titles are truncated with an ellipsis; hover to see the full title. Move the view using VS Code's standard docking controls. Its default secondary sidebar is on the opposite side of the primary sidebar.
 
 ## Project scope and limitations
+
+All scope queries ordinary Codex chat sources across projects without a working-directory filter. It excludes internal subagent sessions, including Guardian review. Busy chats remain temporarily hidden in both scopes.
 
 The current project is the folder containing the active editor, falling back to the first workspace folder. The server matches the session working directory exactly; sessions created in subdirectories or under different path spellings may not be included. Filters cover the server's interactive chat sources, not every possible internal agent session.
 

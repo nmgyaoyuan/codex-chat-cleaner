@@ -40,3 +40,9 @@ The live harness invokes the plugin's deletion controller and actual app-server 
 ## Latest live follow-up
 
 The two explicitly authorized arithmetic test chats were verified against the live Codex app-server: cancellation preserved both, then confirmed batch deletion removed both with zero failures. All other pre-existing chats were retained. The harness supplied confirmation responses; interactive Webview confirmation remains a separate manual check. Current automated suite: 13 scenarios per language, 26 passing total. Latest VSIX was generated from current source after syntax and release metadata checks.
+
+## 0.1.2 compatibility update ? 2026-12-02
+
+- Minimum desktop VS Code requirement: 1.133.0 (^1.133.0).
+- Syntax and release metadata checks, plus 14 simulated scenarios per language (English, Simplified Chinese and Traditional Chinese), pass.
+- These checks do not establish interactive compatibility on VS Code 1.133.0.

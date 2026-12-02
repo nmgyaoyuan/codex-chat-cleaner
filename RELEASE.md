@@ -5,7 +5,7 @@
 - Publisher ID: yuanyao
 - Author: yuan yao
 - Display name: Codex Chat Cleaner
-- Version: 0.1.1
+- Version: 0.1.2
 - License: MIT
 - Marketplace description and documentation: English
 - Repository: https://github.com/nmgyaoyuan/codex-chat-cleaner
@@ -23,7 +23,7 @@
 - [ ] Verify official Codex history after restart. An operating-system restart has not been established as necessary, although the requested UI advises it.
 - [x] Publisher yuanyao exists and publishing permission is confirmed by the author.
 
-Development baseline: Windows, VS Code 1.147.0, official Codex extension 26.1120.50957. Other platforms, remote workspaces and older Codex versions are not yet verified. Codex must support thread/delete.
+Minimum supported desktop VS Code: 1.133.0 (engines.vscode: ^1.133.0). Interactive operation on 1.133.0 has not yet been verified. Historical development baseline: Windows, VS Code 1.147.0, official Codex extension 26.1120.50957. Other platforms, remote workspaces and older Codex versions are not yet verified. Codex must support thread/delete.
 
 ## Package and publish manually
 

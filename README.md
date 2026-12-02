@@ -41,9 +41,11 @@ Real screenshots of the extension running in VS Code. The screenshots show the C
 
 ## Requirements
 
-- Desktop VS Code 1.147.0 or later (the currently verified development baseline).
+- Desktop VS Code 1.133.0 or later (`engines.vscode: ^1.133.0`).
 - The official Codex extension installed and activated.
 - A Codex executable supporting `thread/list` and `thread/delete`, using the same Codex data directory and account environment as the official extension.
+
+Version 0.1.2 lowers the installation requirement from VS Code 1.147.0 to 1.133.0. Interactive operation on VS Code 1.133.0 has not yet been verified.
 
 The implementation was developed on Windows. macOS, Linux and remote workspaces have not yet been validated. Browser-only VS Code is not supported.
 

@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## 0.1.2
+
+- Lower the minimum supported VS Code version to 1.133.0.
+
 ## 0.1.1
 
 - Add localized, content-sized status and scope dropdowns after the Delete button.
